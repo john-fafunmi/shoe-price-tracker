@@ -13,7 +13,7 @@ def insert_shoe(merchant, name, price):
     cursor = conn.cursor()
     cursor.execute("INSERT OR IGNORE INTO shoes (merchant, name, price) VALUES (?,?,?)", (merchant, name, price))
     conn.commit()                            
-    conn.close()    
+    conn.close()     
 
 
 def get_cheapest_shoes(shoe_name):
