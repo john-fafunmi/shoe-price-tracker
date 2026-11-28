@@ -1,3 +1,10 @@
-# Im still learning how to use git
-name = "John"
-print(f"Hello my name is {name} and I'm practicing using git")
+import sqlite3
+
+conn = sqlite3.connect("test.db")        
+cursor = conn.cursor()                   
+
+cursor.execute("CREATE TABLE IF NOT EXISTS users (name TEXT)")   
+cursor.execute("INSERT INTO users VALUES ('John')")              
+
+conn.commit()                            
+conn.close()              
