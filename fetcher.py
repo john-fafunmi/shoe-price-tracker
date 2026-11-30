@@ -4,23 +4,27 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-api_key = os.getenv("SERPAPI_KEY")
+def fetch_shoes(query):
+    api_key = os.getenv("SERPAPI_KEY")
 
-if not api_key:
-    raise ValueError("The SERPAPI_KEY is not found!")
+    if not api_key:
+        raise ValueError("The SERPAPI_KEY is not found!")
 
-url = "https://serpapi.com/search"
-params = {
-    "engine": "google_shopping",
-    "q": "Nike Dunk Low",
-    "api_key": api_key,
-}
+    url = "https://serpapi.com/search"
+    params = {
+        "engine": "google_shopping",
+        "q": query,
+        "api_key": api_key,
+    }
 
-response = requests.get(url, params=params, timeout=10)
-response.raise_for_status()
+    response = requests.get(url, params=params, timeout=10)
+    response.raise_for_status()
 
-data = response.json()
-results = data.get("shopping_results", [])
-print(f"Found {len(results)} results")
-if results:
-    print(results[0])
+    data = response.json()
+    return data.get("shopping_results", [])
+
+if __name__ == "__main__":
+    results = fetch_shoes("Nike Dunk Low")
+    print(f"Found {len(results)} results")
+    if results:
+        print(results[0])
