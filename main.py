@@ -1,0 +1,29 @@
+from fetcher import fetch_shoes
+from cleaner import clean_price
+from database import create_table, insert_shoe, get_cheapest_shoes
+
+
+def main():
+    shoe_query = "Nike Dunk Low"
+
+    create_table()
+    raw_results = fetch_shoes(shoe_query)
+
+    for item in raw_results:
+        merchant = item.get("source")
+        name = item.get("title")
+        raw_price = item.get("price")
+
+        price = clean_price(raw_price)
+
+        if merchant and name and price is not None:
+            insert_shoe(merchant, name, price)
+
+    cheapest = get_cheapest_shoes(shoe_query)
+    print(f"Top {len(cheapest)} cheapest deals for '{shoe_query}':")
+    for merchant, name, price in cheapest:
+        print(f"- ${price:.2f} | {merchant} | {name}")
+
+
+if __name__ == "__main__":
+    main()
