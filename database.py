@@ -21,7 +21,15 @@ def delete_shoe(merchant, name, price):
     cursor.execute("DELETE FROM shoes WHERE merchant = ? AND name = ? AND price = ?", (merchant, name, price))
     conn.commit()                            
     conn.close()
-        
+
+def view_all_shoes():
+    conn = sqlite3.connect("shoes.db")        
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM shoes ORDER BY price ASC")
+    rows = cursor.fetchall()
+    conn.close()
+    return rows                         
+      
 
 
 def get_cheapest_shoes(shoe_name):
@@ -38,4 +46,5 @@ if __name__ == "__main__":
     insert_shoe("GOAT", "Nike Dunk Low", 95.50)
     results = get_cheapest_shoes("Jordan")
     print(results)
+    print(view_all_shoes())
 
