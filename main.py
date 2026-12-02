@@ -1,6 +1,6 @@
 from fetcher import fetch_shoes
 from cleaner import clean_price
-from database import create_table, insert_shoe, get_cheapest_shoes, delete_shoe
+from database import create_table, insert_shoe, get_cheapest_shoes, view_all_shoes
 
 
 def main():
@@ -23,6 +23,13 @@ def main():
     print(f"Top {len(cheapest)} cheapest deals for '{shoe_query}':")
     for merchant, name, price in cheapest:
         print(f"- ${price:.2f} | {merchant} | {name}")
+
+    view = view_all_shoes()
+    print(f"-------------Shoe Inventory-------------")
+    for merchant, name, price in view:
+        print(f"- ${price:.2f} | {merchant} | {name}")
+
+    
 
 
 if __name__ == "__main__":
