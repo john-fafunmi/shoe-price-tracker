@@ -13,7 +13,15 @@ def insert_shoe(merchant, name, price):
     cursor = conn.cursor()
     cursor.execute("INSERT OR IGNORE INTO shoes (merchant, name, price) VALUES (?,?,?)", (merchant, name, price))
     conn.commit()                            
-    conn.close()     
+    conn.close()
+
+def delete_shoe(merchant, name, price):
+    conn = sqlite3.connect("shoes.db")        
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM shoes WHERE merchant = ? AND name = ? AND price = ?", (merchant, name, price))
+    conn.commit()                            
+    conn.close()
+        
 
 
 def get_cheapest_shoes(shoe_name):
@@ -28,6 +36,6 @@ if __name__ == "__main__":
     create_table()
     insert_shoe("StockX", "Nike Dunk Low", 130.00)
     insert_shoe("GOAT", "Nike Dunk Low", 95.50)
-    results = get_cheapest_shoes("Dunk")
+    results = get_cheapest_shoes("Jordan")
     print(results)
 

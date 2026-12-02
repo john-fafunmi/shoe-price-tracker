@@ -24,7 +24,7 @@ def fetch_shoes(query):
     return data.get("shopping_results", [])
 
 if __name__ == "__main__":
-    results = fetch_shoes("Nike Dunk Low")
+    results = fetch_shoes("Air Jordan 1")
     print(f"Found {len(results)} results")
     if results:
         print(results[0])

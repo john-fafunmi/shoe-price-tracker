@@ -12,10 +12,14 @@ def clean_price(raw_price):
         cleaned_price = float(cleaned_price)
     except ValueError:
         return None
+    if cleaned_price <= 0:
+        return None
+    
     return cleaned_price
 
 if __name__ == "__main__":
     print(clean_price("$115.00"))
+
 
 
 

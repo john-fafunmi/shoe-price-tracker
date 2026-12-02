@@ -1,10 +1,10 @@
 from fetcher import fetch_shoes
 from cleaner import clean_price
-from database import create_table, insert_shoe, get_cheapest_shoes
+from database import create_table, insert_shoe, get_cheapest_shoes, delete_shoe
 
 
 def main():
-    shoe_query = "Nike Dunk Low"
+    shoe_query = "Air Jordan 1"
 
     create_table()
     raw_results = fetch_shoes(shoe_query)
