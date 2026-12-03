@@ -20,9 +20,9 @@ def main():
             insert_shoe(merchant, name, price)
 
     cheapest = get_cheapest_shoes(shoe_query)
-    print(f"Top {len(cheapest)} cheapest deals for '{shoe_query}':")
-    for merchant, name, price in cheapest:
-        print(f"- ${price:.2f} | {merchant} | {name}")
+    # print(f"Top {len(cheapest)} cheapest deals for '{shoe_query}':")
+    # for merchant, name, price in cheapest:
+        # print(f"- ${price:.2f} | {merchant} | {name}")
 
     view = view_all_shoes()
     print(f"-------------Shoe Inventory-------------")
