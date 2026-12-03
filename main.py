@@ -25,7 +25,7 @@ def main():
         # print(f"- ${price:.2f} | {merchant} | {name}")
 
     view = view_all_shoes()
-    print(f"-------------Shoe Inventory-------------")
+    print(f"--------------Shoe Inventory--------------")
     for merchant, name, price in view:
         print(f"- ${price:.2f} | {merchant} | {name}")
 
