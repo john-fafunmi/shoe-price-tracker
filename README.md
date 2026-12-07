@@ -3,7 +3,7 @@
 A simple Python script that fetches live shoe prices from an API, stores them in a local SQLite database, and prints out the cheapest available deals.
 
 ## Why I Built This
-I built this project to bridge the gap between writing single-file tutorial scripts and building multi-file applications. My main goal was to practice separating responsibilities across different Python modules—connecting an external API, cleaning raw data, and persisting records into a SQL database—while keeping the main entry point clean.
+I built this project to bridge the gap between writing single-file code and building multi-file applications. My main goal was to practice separating responsibilities across different Python modules.
 
 ## How It Works
 1. **Fetch:** Queries a shopping API for a specific shoe model and retrieves raw listing data.
