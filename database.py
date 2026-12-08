@@ -4,7 +4,7 @@ import sqlite3
 def create_table():
     conn = sqlite3.connect("shoes.db")
     cursor = conn.cursor()
-    cursor.execute("CREATE TABLE IF NOT EXISTS shoes (id INTEGER PRIMARY KEY, name TEXT, price REAL, merchant TEXT, time DATETIME, UNIQUE(merchant, name, price))")
+    cursor.execute("CREATE TABLE IF NOT EXISTS shoes (id INTEGER PRIMARY KEY, name TEXT, price REAL, merchant TEXT, time TEXT DEFAULT (strftime('%Y-%m-%d %I:%M:%S %p', 'now', 'localtime')), UNIQUE(merchant, name, price))")
     conn.commit()
     conn.close()
 
