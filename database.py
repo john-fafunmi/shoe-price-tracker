@@ -14,9 +14,8 @@ def insert_shoe(merchant, name, price):
     cursor.execute("INSERT OR IGNORE INTO shoes (merchant, name, price) VALUES (?,?,?)", (merchant, name, price))
     conn.commit()                            
     conn.close()
-
 def delete_shoe(merchant, name, price):
-    conn = sqlite3.connect("shoes.db")        
+    conn = sqlite3.connect("shoes.db") 
     cursor = conn.cursor()
     cursor.execute("DELETE FROM shoes WHERE merchant = ? AND name = ? AND price = ?", (merchant, name, price))
     conn.commit()                            
