@@ -25,7 +25,7 @@ def delete_shoe(merchant, name, price):
 def view_all_shoes():
     conn = sqlite3.connect("shoes.db")        
     cursor = conn.cursor()
-    cursor.execute("SELECT * FROM shoes ORDER BY price ASC")
+    cursor.execute("SELECT * FROM shoes ORDER BY id ASC")
     rows = cursor.fetchall()
     conn.close()
     return rows                      
