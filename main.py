@@ -26,9 +26,9 @@ def main():
 
     view = view_all_shoes()
     total_shoes = 0
-    print(f"--------------Inventory Format----------------")
-    print(f" ID | Name | Price | Merchant | Time\n")
-    print(f"--------------Full Shoe Inventory--------------")
+    print(f"      --------------Inventory Format-----------------")
+    print(f"           ID | Name | Price | Merchant | Time\n")
+    print(f"      --------------Full Shoe Inventory--------------")
     for id, name, price, merchant, time in view:
         total_shoes += 1
         print(f"- {id} | {name} | ${price:.2f} | {merchant} | {time}")
