@@ -4,7 +4,7 @@ import sqlite3
 def create_table():
     conn = sqlite3.connect("shoes.db")
     cursor = conn.cursor()
-    cursor.execute("CREATE TABLE IF NOT EXISTS shoes (merchant TEXT, name TEXT, price REAL, UNIQUE(merchant, name, price))")
+    cursor.execute("CREATE TABLE IF NOT EXISTS shoes (id INTEGER PRIMARY KEY, name TEXT, price REAL, merchant TEXT, time DATETIME, UNIQUE(merchant, name, price))")
     conn.commit()
     conn.close()
 
@@ -28,7 +28,7 @@ def view_all_shoes():
     cursor.execute("SELECT * FROM shoes ORDER BY price ASC")
     rows = cursor.fetchall()
     conn.close()
-    return rows                         
+    return rows                      
       
 
 
@@ -41,5 +41,7 @@ def get_cheapest_shoes(shoe_name):
     return rows
 
 if __name__ == "__main__":
+    create_table()
+    insert_shoe("eBay", "Air Jordan 1s", 120.99)
     print(view_all_shoes())
 
