@@ -4,7 +4,7 @@ from database import create_table, insert_shoe, get_cheapest_shoes, view_all_sho
 
 
 def main():
-    shoe_query = "Air Jordan 1"
+    shoe_query = "Sambas"
 
     create_table()
     raw_results = fetch_shoes(shoe_query)
