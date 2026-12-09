@@ -40,7 +40,5 @@ def get_cheapest_shoes(shoe_name):
     return rows
 
 if __name__ == "__main__":
-    create_table()
-    insert_shoe("eBay", "Air Jordan 1s", 120.99)
     print(view_all_shoes())
 
