@@ -45,5 +45,6 @@ def get_cheapest_shoes(shoe_name):
 
 if __name__ == "__main__":
     insert_shoe("John's Test", "Draco Slides", 43.99)
+    insert_shoe("John's Test", "Draco Slides", 40.99)
     print(view_all_shoes())
 
