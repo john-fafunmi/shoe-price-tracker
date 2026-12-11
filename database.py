@@ -36,15 +36,32 @@ def view_all_shoes():
 
 
 def get_cheapest_shoes(shoe_name):
-    conn = sqlite3.connect("shoes.db")        
+    conn = sqlite3.connect("shoes.db")
     cursor = conn.cursor()
-    cursor.execute("SELECT * FROM shoes WHERE name LIKE ? ORDER BY price ASC LIMIT 5", (f"%{shoe_name}%",))
-    rows = cursor.fetchall()                            
+    cursor.execute(
+        """
+        WITH LatestShoe AS (
+            SELECT
+                id,
+                name,
+                price,
+                merchant,
+                time,
+                ROW_NUMBER() OVER (PARTITION BY merchant, name ORDER BY id DESC) AS row_num
+            FROM shoes
+        )
+        SELECT id, name, price, merchant, time
+        FROM LatestShoe
+        WHERE row_num = 1 AND name LIKE ?
+        ORDER BY price ASC
+        LIMIT 5
+        """,
+        (f"%{shoe_name}%",),
+    )
+    rows = cursor.fetchall()
     conn.close()
     return rows
 
 if __name__ == "__main__":
-    insert_shoe("John's Test", "Draco Slides", 43.99)
-    insert_shoe("John's Test", "Draco Slides", 40.99)
     print(view_all_shoes())
 
